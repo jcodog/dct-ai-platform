@@ -12,14 +12,10 @@ local SITES={{25,0},{62,0},{12,6},{12,6},{1,2},{1,1},{1,3},{1,3},{13,9},{53,0},{
 -- One DLL call takes several milliseconds, so one answer serves for two seconds.
 local KEEP=2
 local lib,prepared,group,state,confirmed
+-- Why the mod is off, in words for the warning when a save loads. nil while nothing went wrong.
+local reason="it could not start. See UE4SS.log."
 
-local function patchesApproved()
-  local text=util.read_file(util.join(patches.mods_dir,"code_patches.txt")) or ""
-  for line in text:gmatch("[^\r\n]+") do
-    if util.trim((line:gsub("#.*","")))==DCT.mod.id then return true end
-  end
-  return false
-end
+local function patchesApproved() return DCT.patch_state().approved end
 
 local function call(name,text)
   local answer,reason=lib.call(name,text)
@@ -27,17 +23,20 @@ local function call(name,text)
 end
 
 local function prepare()
-  local reason
-  lib,reason=DCT.dll("platform.dll")
+  local loadError
+  lib,loadError=DCT.dll("platform.dll")
   if not patchesApproved() then
     M.message="Enable code changes for AI Platform Control in the launcher and restart."
+    reason="its code changes are not approved in the launcher."
     return
   end
   if not lib then
-    M.message="platform.dll not loaded: "..tostring(reason or "check UE4SS.log")
+    M.message="platform.dll not loaded: "..tostring(loadError or "check UE4SS.log")
+    reason="platform.dll did not load. See UE4SS.log."
     return
   end
   local answer,failure=lib.call("ai_bind")
+  if not answer then reason="this version of the game is not supported yet. Look for an update of the mod." end
   assert(answer,failure or "Unsupported executable. Requires DCT build 27393617.")
   local replacements={}
   for line in answer:gmatch("[^\n]+") do replacements[#replacements+1]=line end
@@ -68,6 +67,7 @@ local function bind()
   call("ai_reset")
   for i,bytes in ipairs(prepared) do target.items[i].replace=bytes end
   group=target
+  reason=nil
   DCT.log("platform.dll bound for build 27393617")
   M.message="Waiting for a save to load"
   -- ModKit applies patches at the first map load it sees. A save opened right after the
@@ -89,6 +89,7 @@ DCT.on("map_loaded",M.newSave)
 DCT.on("data_reloaded",function()
   group,state=nil,nil
   M.message="Code changes unloaded. Restart the game to resume AI routing."
+  reason="its code changes were unloaded. Restart the game."
 end)
 
 function M.active()
@@ -116,6 +117,26 @@ function M.active()
   confirmed=true
   return true
 end
+
+-- After a game update the mod stays off, and the game loads AI Platform racks as Projects
+-- racks. Once the save is written again, the assignments are gone. Say so in the game,
+-- not only in the log. The text is for the warning shown when a save loads.
+function M.warning()
+  if M.active() then return nil end
+  local why=reason or (group and group.state=="failed" and "ModKit refused its code changes. See UE4SS.log.")
+    or "its code changes are not active. Restart the game."
+  local text="AI Platform Control is off: "..why
+  if M.host() then text=text.." Saving now turns AI Platform racks into Projects racks." end
+  return text
+end
+-- The patches are in place well before a save has loaded. A few seconds later the game's
+-- notification corner is ready as well.
+DCT.on("game_ready",function()
+  DCT.after(5000,function()
+    local text=M.warning()
+    if text then DCT.warn("%s",text); DCT.toast(text,"warning") end
+  end)
+end)
 
 -- Single player or the host of a co-op session. Only the host produces, pays and decides.
 function M.host() return DCT.has_authority() end

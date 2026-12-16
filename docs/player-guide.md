@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](de/player-guide.md) · [Français](fr/player-guide.md) · [Español](es/player-guide.md) · [简体中文](zh-CN/player-guide.md) · [日本語](ja/player-guide.md) · [한국어](ko/player-guide.md) · [Svenska](sv/player-guide.md) · [Suomi](fi/player-guide.md) · [Deutsch (Schweiz)](de-CH/player-guide.md) · [Afrikaans](af/player-guide.md)
 
-Use a disposable save. The 0.3.3 Windows ZIP targets DataCenter Tycoon build **27393617** and requires [DCT ModKit 0.5.4](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.5.4) or newer with UE4SS.
+Use a disposable save. The 0.3.4 Windows ZIP targets DataCenter Tycoon build **27393617** and requires [DCT ModKit 0.8.0](https://github.com/ModworksDCT/DCTModKit/releases/tag/v0.8.0) or newer with UE4SS.
 
 1. Back up your saves and close the game. Find AI Platform Control under **Get mods** in DCT Launcher, or import the newest `PlatformProbe-v<version>.zip` from [GitHub Releases](https://github.com/jcodog/dct-ai-platform/releases) into DCT Launcher. This replaces AI Token Diagnostics. The DLL is already bundled.
 2. Enable the mod and approve its code changes in the launcher. ModKit loads the bundled DLL automatically for an enabled mod. Only enable mods you trust. Restart the game. Open Company > Systems > AI Platform. The platform runs on your best own model. Use the arrows in the Model tile to pick another one. The model you pick in the Model Lab is for new projects.
@@ -15,7 +15,7 @@ All tokens of an AI Platform rack go to the platform, none go directly to the co
 
 The project team reported that co-op works. Use a copy of your save for this experimental build.
 
-- Every player needs the mod in the same version, DCT ModKit 0.5.4 or newer, and the approval for its code changes. The ModKit does not compare versions between players.
+- Every player needs the mod in the same version, DCT ModKit 0.8.0 or newer, and the approval for its code changes. The ModKit does not compare versions between players.
 - The host runs the platform: rack output, payment, capacity and saving.
 - Guests can assign and release racks in the rack menu, in Agent Ops > Compute and in Company > Systems > AI Platform. The page shows "Waiting for the host" until the host has switched the racks.
 - Only the host picks the model. Guests see which one is in use.
@@ -34,7 +34,7 @@ If the mod is already gone, or off after a game update, the racks work as normal
 
 ## Limits
 
-- Only game build 27393617. On any other build the DLL refuses to start and the game code stays unchanged.
+- Only game build 27393617. On any other build the DLL refuses to start and the game code stays unchanged. The game then shows a warning when a save loads: do not save that save until the mod supports the new build, or its AI Platform racks become Projects racks.
 - Live co-op was reported working. See [Co-op](#co-op).
 - Ctrl+F7 in ModKit turns the code changes off until the next restart. Until then, AI Platform racks produce for nobody.
 - Some game screens know only three modes. The totals at the top of Agent Ops > Compute show AI Platform racks as stalled or idle. A group with AI Platform and other racks shows "Mixed".

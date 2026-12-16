@@ -50,6 +50,9 @@ local function current(o)
   local w=o:GetWorld()
   return valid(w) and w:GetAddress()==world
 end
+-- Before the game is asked to change a rack: a demolished rack still looks valid to UE4SS
+-- for up to a minute. DCT.valid asks the engine as well, so it is only used here.
+local function usable(o) return current(o) and DCT.valid(o) end
 local function racks()
   if not inventory or os.time()>=expires then
     inventory={}
@@ -91,7 +94,7 @@ local function toggle(list)
   assert(#list>0,"No racks in this group")
   local release=false
   for _,r in ipairs(list) do
-    assert(current(r),"Rack no longer available")
+    assert(usable(r),"Rack no longer available")
     if assign.assigned(r) then release=true end
   end
   if release then return report("Released",modes.release(list)) end
@@ -221,11 +224,11 @@ local function snapshot(data,selected)
   for _,device in ipairs(data) do
       local r,free,mode,group,name=device.r,device.free,device.mode,device.group,device.name
       local target=r
-      local usable=device.assigned or free
+      local clickable=device.assigned or free
       view.racks[#view.racks+1]={name=name,group=group,letter=type(group)=="number" and group>0 and assign.group(group) or "No group",
         rate=device.rate.." tok/s",mode=mode=="Platform" and "AI Platform" or mode,
         action=device.assigned and "Release" or free and "Assign" or "Unavailable",
-        fn=usable and function() run(function() return toggle({target}) end) end}
+        fn=clickable and function() run(function() return toggle({target}) end) end}
       row(single,"stage",(device.assigned or free) and function() return toggle({target}) end or nil,
         name,assign.group(group),device.rate,mode,
         device.assigned and "Release" or free and "Assign" or "Unavailable")
@@ -294,7 +297,7 @@ end
 page.render=render
 page.generation=function() return version end
 panel.start(page)
-modes=require("modes")(assign,current,player,bridge.host)
+modes=require("modes")(assign,usable,player,bridge.host)
 require("platform_page")(hud,bridge)
 -- After a load the choice has to apply without opening the page.
 -- A guest follows the host's choice, which can change at any time.

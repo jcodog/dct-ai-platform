@@ -29,6 +29,6 @@ Planned: only online, assigned racks set AI Platform’s serving capacity. Norma
 | Co-op | Added in 0.3.3. The project team reported successful co-op testing; the build is still experimental. [What each player can do](docs/player-guide.md#co-op) |
 | Catalogue listing | Approval for this gameplay build is not verified |
 
-The 0.3.3 Windows ZIP requires [DCT ModKit 0.5.4](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.5.4) or newer. It replaces the older read-only AI Token Diagnostics build under the same `PlatformProbe` ID. [How the two builds differ](docs/player-guide.md#older-diagnostics-builds)
+The 0.3.4 Windows ZIP requires [DCT ModKit 0.8.0](https://github.com/ModworksDCT/DCTModKit/releases/tag/v0.8.0) or newer. It replaces the older read-only AI Token Diagnostics build under the same `PlatformProbe` ID. [How the two builds differ](docs/player-guide.md#older-diagnostics-builds)
 
 Both projects are experimental. A published ZIP and passing automated tests do not mean that the gameplay, performance or multiplayer checks have passed. GitHub releases are separate from DCT Launcher catalogue approval.

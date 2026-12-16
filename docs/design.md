@@ -16,7 +16,7 @@ The goal is to make AI Platform an independent fourth workload alongside Mining,
 - Keep the game's normal customer demand growth, even past that ceiling. Show demand, available capacity and actual serving separately. When demand exceeds capacity, show the shortfall and prompt the player to assign more racks. Do not clamp displayed demand to capacity, or quietly borrow capacity from unassigned racks.
 - Use only as much assigned capacity as current demand needs. Unneeded racks stay assigned but idle and generate no tokens. At zero demand all assigned racks idle; as demand rises, available racks resume work. Apply the configured token split only to actual eligible production, never to idle or theoretical capacity. Unused capacity is not a token surplus to waste, bank or credit to the company.
 
-State in the 0.3.3 experimental build: only assigned, running racks set the capacity, and nothing is borrowed from other racks or from the company. Unused output is neither stored nor credited. Still open: spare racks keep running instead of idling, the game limits its users to the capacity, and the page does not show a shortfall. There is no token split any more, because a rack works either for the company or for the platform.
+State in the 0.3.4 experimental build: only assigned, running racks set the capacity, and nothing is borrowed from other racks or from the company. Unused output is neither stored nor credited. Still open: spare racks keep running instead of idling, the game limits its users to the capacity, and the page does not show a shortfall. There is no token split any more, because a rack works either for the company or for the platform.
 
 ## Token rules
 

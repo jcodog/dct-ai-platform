@@ -1,9 +1,9 @@
 {
   "id": "PlatformProbe",
   "name": "AI Platform Control",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "author": "JCoNet LTD",
   "description": "Adds AI Platform as a fourth rack mode and gives all tokens of those racks to your platform. Needs approval for code changes, game build 27393617 and a restart. In co-op every player needs the same version. Replaces AI Token Diagnostics.",
-  "min_modkit": "0.5.4",
+  "min_modkit": "0.8.0",
   "multiplayer": "any"
 }

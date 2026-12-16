@@ -1,5 +1,13 @@
 # AI Platform Control changelog
 
+## 0.3.4
+
+- Requires DCT ModKit 0.8.0 or newer.
+- When the mod is off after a save loads, the game shows a warning with the reason: code changes not approved, `platform.dll` not loaded, or a game version the mod does not support yet. The host also learns that saving now turns AI Platform racks into Projects racks. Before, this was only written to UE4SS.log.
+- A rack demolished moments ago is no longer sent a mode request. UE4SS still treats such racks as valid for up to a minute; the mod now asks the engine as well.
+- The code approval is read through ModKit's `DCT.patch_state()` instead of the approval file.
+- `platform.dll` and the code changes are the same as in 0.3.3.
+
 ## 0.3.3
 
 - Updated for DataCenter Tycoon build 27393617. Version 0.3.2 does not load on this build.

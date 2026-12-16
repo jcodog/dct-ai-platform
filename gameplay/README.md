@@ -1,9 +1,9 @@
-# AI Platform Control 0.3.3
+# AI Platform Control 0.3.4
 
 Experimental Windows test build for DataCenter Tycoon build 27393617. Use a copy of your save. The contributor reported solo checks and the project team reported successful live co-op testing. See the [release notes](../RELEASE_NOTES.md) for what is still open.
 
-1. Close the game. Import PlatformProbe-v0.3.3.zip as a local mod in DCT Launcher. It shares the PlatformProbe ID with AI Token Diagnostics and replaces it. Keep the diagnostics ZIP to switch back.
-2. Enable the mod and approve code changes for PlatformProbe in the launcher. Restart the game. Requires ModKit 0.5.4 or later and its UE4SS runtime. ModKit loads the DLL automatically when the mod is enabled. Restart after a ModKit data reload.
+1. Close the game. Import PlatformProbe-v0.3.4.zip as a local mod in DCT Launcher. It shares the PlatformProbe ID with AI Token Diagnostics and replaces it. Keep the diagnostics ZIP to switch back.
+2. Enable the mod and approve code changes for PlatformProbe in the launcher. Restart the game. Requires ModKit 0.8.0 or later and its UE4SS runtime. ModKit loads the DLL automatically when the mod is enabled. Restart after a ModKit data reload.
 3. Open Company > Systems > AI Platform. Pick the model for the platform with the arrows in the Model tile. All tokens of an assigned rack go to the platform. Press Assign next to a rack or a rack group. Release gives it back to the company. A mixed group releases its assigned members first.
 4. Select Projects, Mining, Cloud or AI Platform in the rack Mode slot or in Agent Ops > Compute beside a group. The rack Group selector still controls membership. A rack with a running project finishes it before it switches. Pick a stock mode to cancel. A mixed group shows "Mixed". The page under Company > Systems only assigns idle racks.
 

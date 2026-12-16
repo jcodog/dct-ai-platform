@@ -25,8 +25,11 @@ function patches.sync(allow)
   for i,item in ipairs(patches.groups[1].items) do assert(item.replace==hex(i,SITES[i][1]),"the DLL bytes must be in place first") end
 end
 package.loaded["dctmk.patches"]=patches
-local handlers,logs,warnings={},{},{}
+local handlers,logs,warnings,toasts={},{},{},{}
 DCT={mod={id="PlatformProbe",dir="mods/PlatformProbe"},has_authority=function() return authority end,
+  patch_state=function() return {approved=codeApproved,groups={}} end,
+  after=function(_,fn) fn() end,
+  toast=function(text,kind) toasts[#toasts+1]={text,kind} end,
   on=function(n,f) handlers[n]=f end,
   log=function(f,...) logs[#logs+1]=f:format(...) end,warn=function(f,...) warnings[#warnings+1]=f:format(...) end,
   dll=function(file)
@@ -57,11 +60,20 @@ local function apply(group)
   for _,i in ipairs(group.items) do i.active=true end
 end
 
+-- The player learns in the game why the mod is off, and what saving would do.
+local function warned(text)
+  toasts={}
+  handlers.game_ready()
+  return #toasts==1 and toasts[1][2]=="warning" and toasts[1][1]:find(text,1,true)
+    and toasts[1][1]:find("Saving now turns AI Platform racks into Projects racks",1,true)
+end
 local b,g=load()
 assert(inert(g) and not b.active() and b.message:find("Enable code changes"))
+assert(warned("not approved in the launcher"))
 codeApproved=true
 b,g=load()
 assert(inert(g) and b.message:find("platform.dll not loaded",1,true))
+assert(warned("platform.dll did not load"))
 apply(g)
 assert(not b.active(),"stock bytes without the loaded DLL must not count as active")
 dllReason="missing"
@@ -70,6 +82,11 @@ assert(inert(g) and b.message:find("missing"))
 dllReason,bindAnswer=nil,nil
 b,g=load()
 assert(inert(g) and b.message:find("Unsupported executable") and not b.active())
+assert(warned("this version of the game is not supported yet"))
+authority=false
+toasts={}; handlers.game_ready()
+assert(#toasts==1 and not toasts[1][1]:find("Saving now",1,true),"a guest's saves do not hold the racks")
+authority=true
 bindAnswer="90\n90\n"
 b,g=load()
 assert(inert(g) and b.message:find("Unexpected"))
@@ -87,6 +104,8 @@ clock=clock+2
 calls={}
 assert(b.active() and b.active())
 assert(b.output()==12.5 and b.output()==12.5 and #calls==1,"one DLL call must serve repeated reads")
+toasts={}; handlers.game_ready()
+assert(#toasts==0 and b.warning()==nil,"no warning while the mod works")
 clock=clock+2
 b.output()
 assert(#calls==2)

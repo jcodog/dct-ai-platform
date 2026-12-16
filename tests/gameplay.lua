@@ -60,6 +60,9 @@ local function finishProjects()
   timers[2]()
 end
 DCT.find_all=function() return racks end
+-- Like DCT.valid: a demolished rack still answers IsValid() for a while, the engine knows better.
+local gone={}
+DCT.valid=function(o) return o~=nil and not gone[o] end
 local spawned
 DCT.on_spawn=function(_,fn) spawned=fn end
 DCT.hook=function(name,fn) hooks[name]=fn end
@@ -179,6 +182,12 @@ rented[racks[1]],expected=true,"refused AI Platform"
 pcall(selectRow,"Node1")
 assert(platform()=="" and racks[1].RackMode==0)
 rented,expected={},"Clear active"
+-- A rack that was just demolished: no request may go to the game for it.
+gone[racks[1]],expected=true,"no longer available"
+local sent=#commands
+pcall(selectRow,"Node1")
+assert(#commands==sent and racks[1].PendingRackMode==0)
+gone,expected={},"Clear active"
 -- A guest: the requests go to the host, and the game sends the answer back later.
 do
   local now,realTime=5000,os.time
